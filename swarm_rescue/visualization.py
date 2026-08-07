@@ -535,14 +535,8 @@ def _save_fig(fig, output_dir: str, name: str):
 
 def _fig_to_array(fig) -> np.ndarray:
     fig.canvas.draw()
-    # tostring_rgb removed in newer matplotlib; use buffer_rgba instead
-    try:
-        buf = fig.canvas.tostring_rgb()
-        w, h = fig.canvas.get_width_height()
-        return np.frombuffer(buf, dtype=np.uint8).reshape(h, w, 3)
-    except AttributeError:
-        buf = np.asarray(fig.canvas.buffer_rgba())
-        return buf[:, :, :3]  # drop alpha channel
+    rgba = np.asarray(fig.canvas.buffer_rgba())
+    return np.ascontiguousarray(rgba[:, :, :3])  # drop alpha channel
 
 
 def _find(robots, robot_id):

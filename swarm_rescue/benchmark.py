@@ -18,6 +18,11 @@ def parse_args():
     parser.add_argument("--output-dir", default="results")
     parser.add_argument("--experiment-name", default="benchmark_20_seeds")
     parser.add_argument(
+        "--save-animations",
+        action="store_true",
+        help="Save one GIF per policy/seed run (large benchmarks create many files).",
+    )
+    parser.add_argument(
         "--scenario",
         choices=["standard", "energy-stress"],
         default="standard",
@@ -52,7 +57,7 @@ def main():
         output_dir=args.output_dir,
         experiment_name=args.experiment_name,
         visualize=False,
-        save_animation=False,
+        save_animation=args.save_animations,
         random_seed=args.seed_start,
     )
     if args.scenario == "energy-stress":

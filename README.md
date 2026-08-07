@@ -4,7 +4,7 @@ An experimental Python simulation framework for studying how battery-constrained
 
 ![Swarm-rescue simulation](swarm_rescue/results/demo/rescue_demo.gif)
 
-The simulator combines local sensing, occupancy-grid mapping, multi-hop communication, frontier-based exploration, battery dynamics, and decentralized helper selection. It includes seven rescue strategies, seeded experiments, automated metrics, and publication-ready plots.
+The simulator combines local sensing, occupancy-grid mapping, multi-hop communication, frontier-based exploration, battery dynamics, and decentralized helper selection. It includes seven rescue strategies, seeded experiments, automated metrics, GIF animation for every normal run, and publication-ready plots.
 
 > **Project status:** Research prototype. The simulation is reproducible and its smoke suite passes, but it uses grid-world abstractions and should not be interpreted as hardware validation.
 
@@ -67,7 +67,7 @@ python -m pip install -e .
 swarm-rescue --policy utility --seed 42
 ```
 
-Results are written beneath the selected output directory.
+Results are written beneath the selected output directory. Normal single and comparison runs save a GIF automatically.
 
 ## Usage
 
@@ -83,10 +83,18 @@ Compare every policy across three seeds:
 swarm-rescue --mode compare --seeds 3 --seed 42
 ```
 
-Create a saved animation:
+This creates one GIF inside every policy/seed run directory. Large research benchmarks keep animations off unless `--save-animations` is passed explicitly.
+
+GIFs are enabled by default. To explicitly request one—or override a configuration file that disables them—use:
 
 ```bash
 swarm-rescue --policy utility --visualize --save-animation
+```
+
+Disable animation when you only need numeric results:
+
+```bash
+swarm-rescue --policy utility --no-animation
 ```
 
 Use a custom configuration:

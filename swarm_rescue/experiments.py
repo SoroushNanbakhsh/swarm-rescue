@@ -63,7 +63,7 @@ def run_policy_experiment(
             random_seed=seed,
             experiment_name=base_config.experiment_name,
             visualize=False,
-            save_animation=False,
+            save_animation=base_config.save_animation,
             save_plots=False,
         )
         if verbose:

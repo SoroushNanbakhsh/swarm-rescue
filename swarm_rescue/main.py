@@ -67,8 +67,14 @@ def parse_args():
                    help="Experiment name (subfolder under output-dir).")
     p.add_argument("--visualize", action="store_true",
                    help="Enable live/recorded visualisation.")
-    p.add_argument("--save-animation", action="store_true",
-                   help="Save simulation as GIF/MP4.")
+    animation = p.add_mutually_exclusive_group()
+    animation.add_argument("--save-animation", dest="save_animation",
+                           action="store_true",
+                           help="Save a GIF/MP4 for every simulation run.")
+    animation.add_argument("--no-animation", dest="save_animation",
+                           action="store_false",
+                           help="Disable animation export.")
+    p.set_defaults(save_animation=None)
     p.add_argument("--no-plots", action="store_true",
                    help="Disable plot saving.")
     p.add_argument("--verbose", action="store_true", default=True,
@@ -99,11 +105,16 @@ def main():
     overrides["experiment_name"] = args.experiment_name
     overrides["random_seed"]     = args.seed
     overrides["save_plots"]      = not args.no_plots
+    # Normal single/comparison runs produce GIFs by default. The research suite
+    # can contain hundreds of runs, so animations there require an explicit flag.
+    overrides["save_animation"] = (
+        args.save_animation if args.save_animation is not None
+        else args.mode in {"single", "compare"}
+    )
 
     if args.mode == "single":
         overrides["rescue_policy"]   = args.policy
         overrides["visualize"]       = args.visualize
-        overrides["save_animation"]  = args.save_animation
 
     config = config.copy(**overrides)
 
@@ -137,7 +148,7 @@ def main():
 
     elif args.mode == "compare":
         print(f"Running full policy comparison ({args.seeds} seeds per policy)")
-        config = config.copy(visualize=False, save_animation=False)
+        config = config.copy(visualize=False)
         run_full_comparison(
             config,
             num_seeds=args.seeds,
@@ -147,7 +158,7 @@ def main():
 
     elif args.mode == "suite":
         print(f"Running full research suite ({args.seeds} seeds per experiment)")
-        config = config.copy(visualize=False, save_animation=False)
+        config = config.copy(visualize=False)
         run_standard_suite(config, verbose=args.verbose)
 
     print(f"\nDone. Results in: {config.output_dir}/{config.experiment_name}/")

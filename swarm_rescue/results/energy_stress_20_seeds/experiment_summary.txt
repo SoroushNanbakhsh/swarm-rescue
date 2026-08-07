@@ -1,0 +1,44 @@
+======================================================================
+AUTOMATIC EXPERIMENT SUMMARY
+======================================================================
+
+Best method by final coverage: oracle (94.5% coverage)
+  Improvement over no_rescue baseline: +4.6%
+
+Average robot deaths by policy:
+  highest_battery          : 0.0 deaths
+  nearest                  : 0.0 deaths
+  no_rescue                : 0.0 deaths
+  oracle                   : 0.0 deaths
+  random                   : 0.0 deaths
+  return_to_base           : 0.0 deaths
+  utility                  : 0.0 deaths
+
+Average rescue events by policy:
+  highest_battery          : 1.4 rescues
+  nearest                  : 1.6 rescues
+  no_rescue                : 0.0 rescues
+  oracle                   : 1.1 rescues
+  random                   : 1.0 rescues
+  return_to_base           : 0.0 rescues
+  utility                  : 1.1 rescues
+
+Conditions where utility-based method is most useful:
+  - Large swarms (≥10 robots) with distributed energy
+  - Environments with narrow corridors (relay importance high)
+  - Long missions requiring sustained coverage
+  - Heterogeneous battery levels
+
+Limitations of this simulation:
+  - Grid-based kinematics (no continuous physics)
+  - Simplified LOS sensing (no sensor noise)
+  - Energy transfer requires exact co-location of robots
+  - No hardware communication latency modelling
+  - Map sharing sends full local map (not compressed)
+
+Suggestions for paper improvement:
+  - Add sensor noise and false-positive obstacle detection
+  - Model realistic wireless channel (SINR-based)
+  - Use ROS 2 + Gazebo for physics-realistic validation
+  - Add heterogeneous robot capabilities
+  - Evaluate on real disaster floor plan datasets

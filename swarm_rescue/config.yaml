@@ -1,0 +1,73 @@
+# ============================================================
+# Swarm Rescue Simulation — Default Configuration
+# ============================================================
+
+# Environment
+map_width: 80
+map_height: 80
+obstacle_density: 0.18
+num_victims: 8
+num_bases: 1
+map_type: "disaster"          # disaster | maze | open | random
+
+# Robots
+num_robots: 10
+robot_speed: 1
+
+# Communication
+comm_range: 14.0
+msg_loss_prob: 0.03
+max_relay_hops: 6
+bid_window: 20
+
+# Sensing
+sense_range: 5.0
+
+# Battery
+battery_capacity: 1000.0
+move_energy_cost: 2.0
+comm_energy_cost: 0.3
+sense_energy_cost: 0.1
+relay_energy_cost: 0.4
+low_power_energy_cost: 0.15
+idle_energy_cost: 0.05
+critical_battery_threshold: 150.0
+helper_min_battery: 380.0
+energy_transfer_amount: 280.0
+energy_transfer_efficiency: 0.85
+energy_transfer_overhead: 25.0
+energy_transfer_duration: 12
+
+# Helper selection weights
+w_battery: 1.5
+w_distance: 2.0
+w_mission_cost: 0.5
+w_energy_cost: 1.0
+w_relay_importance: 0.8
+w_connectivity: 0.6
+
+# Exploration
+frontier_strategy: "nearest"   # nearest | random | informative
+replan_interval: 8
+map_share_interval: 15
+
+# Simulation
+max_timesteps: 2000
+random_seed: 42
+dt: 1.0
+
+# Rescue policy
+rescue_policy: "utility"       # utility | nearest | highest_battery | random
+                                # no_rescue | return_to_base | oracle
+
+# Visualization
+visualize: false
+viz_interval: 10
+save_animation: false
+animation_fps: 8
+animation_format: "gif"
+save_plots: true
+output_dir: "results"
+
+# Experiment
+experiment_name: "default"

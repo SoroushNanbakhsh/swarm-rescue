@@ -1,0 +1,10 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+networkx>=3.1
+pandas>=2.0
+tqdm>=4.65
+pyyaml>=6.0
+pillow>=9.5        # GIF animation export
+# Optional for MP4 animation (requires ffmpeg binary on PATH):
+# ffmpeg-python>=0.2
